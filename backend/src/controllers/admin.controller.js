@@ -1,4 +1,4 @@
-﻿import { Order } from "../models/Order.js";
+import { Order } from "../models/Order.js";
 import { User } from "../models/User.js";
 import { Product } from "../models/Product.js";
 import { AuditLog } from "../models/AuditLog.js";
@@ -378,20 +378,36 @@ export const getAdminLowStockProducts = asyncHandler(async (req, res) => {
 
 export const adjustAdminProductStock = asyncHandler(async (req, res) => {
   const { productId } = req.params;
-  const { quantityChange, reason, variantId } = req.body;
+  const { quantityChange, stock, reason, note, variantId } = req.body;
+  const effectiveReason = reason ?? note;
 
   if (!/^[a-f\d]{24}$/i.test(productId)) {
     throw new ApiError(400, "Invalid product ID");
   }
 
+  const hasQuantityChange = quantityChange !== undefined;
+  const hasAbsoluteStock = stock !== undefined;
+
+  if (!hasQuantityChange && !hasAbsoluteStock) {
+    throw new ApiError(400, "quantityChange must be a non-zero integer");
+  }
+
   if (
-    !Number.isInteger(quantityChange) ||
-    quantityChange === 0
+    hasQuantityChange &&
+    (!Number.isInteger(quantityChange) || quantityChange === 0)
   ) {
     throw new ApiError(400, "quantityChange must be a non-zero integer");
   }
 
-  if (typeof reason !== "string" || !reason.trim() || reason.trim().length > 500) {
+  if (hasAbsoluteStock && (!Number.isInteger(stock) || stock < 0)) {
+    throw new ApiError(400, "stock must be a non-negative integer");
+  }
+
+  if (
+    typeof effectiveReason !== "string" ||
+    !effectiveReason.trim() ||
+    effectiveReason.trim().length > 500
+  ) {
     throw new ApiError(400, "A reason of 1 to 500 characters is required");
   }
 
@@ -425,8 +441,9 @@ export const adjustAdminProductStock = asyncHandler(async (req, res) => {
 
     before.variantStock = variant.stock;
 
-    const nextVariantStock = variant.stock + quantityChange;
-    const nextProductStock = product.stock + quantityChange;
+    const delta = hasQuantityChange ? quantityChange : stock - variant.stock;
+    const nextVariantStock = variant.stock + delta;
+    const nextProductStock = product.stock + delta;
 
     if (nextVariantStock < 0 || nextProductStock < 0) {
       throw new ApiError(400, "Stock adjustment cannot result in negative stock");
@@ -435,7 +452,8 @@ export const adjustAdminProductStock = asyncHandler(async (req, res) => {
     variant.stock = nextVariantStock;
     product.stock = nextProductStock;
   } else {
-    const nextStock = product.stock + quantityChange;
+    const delta = hasQuantityChange ? quantityChange : stock - product.stock;
+    const nextStock = product.stock + delta;
 
     if (nextStock < 0) {
       throw new ApiError(400, "Stock adjustment cannot result in negative stock");
