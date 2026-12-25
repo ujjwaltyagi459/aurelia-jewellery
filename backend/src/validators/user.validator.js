@@ -1,7 +1,7 @@
-﻿import { body } from "express-validator";
+import { body } from "express-validator";
 import { mongoIdValidator } from "./common.validator.js";
 
-const PHONE_REGEX = /^\+?[0-9\s\-()]{7,20}$/;
+const PHONE_REGEX = /^(\+91[\s-]?)?[6-9]\d{9}$/;
 
 export const updateProfileValidator = [
   body("name")

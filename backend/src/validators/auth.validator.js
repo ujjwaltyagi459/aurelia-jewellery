@@ -1,6 +1,6 @@
 import { body } from "express-validator";
 
-const PHONE_REGEX = /^\+?[0-9\s\-()]{7,20}$/;
+const PHONE_REGEX = /^(\+91[\s-]?)?[6-9]\d{9}$/;
 
 export const registerValidator = [
   body("name")

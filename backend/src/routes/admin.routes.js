@@ -1,4 +1,4 @@
-﻿import { Router } from "express";
+import { Router } from "express";
 import {
   getAdminDashboard,
   getAdminSalesReport,
@@ -10,14 +10,28 @@ import {
   getAdminInventoryAuditLogs,
 } from "../controllers/admin.controller.js";
 import {
+  adminLogin,
+  getAdminMe,
+  getStoreSettings,
+  updateStoreSettings,
+} from "../controllers/adminAuth.controller.js";
+import {
   authenticate,
   authorizeRoles,
 } from "../middleware/auth.middleware.js";
+import { validate } from "../middleware/validate.middleware.js";
+import { loginValidator } from "../validators/auth.validator.js";
 
 const router = Router();
 
+router.post("/login", loginValidator, validate, adminLogin);
+
 router.use(authenticate);
 router.use(authorizeRoles("admin"));
+
+router.get("/me", getAdminMe);
+router.get("/settings", getStoreSettings);
+router.patch("/settings", updateStoreSettings);
 
 router.get("/dashboard", getAdminDashboard);
 router.get("/reports/sales", getAdminSalesReport);

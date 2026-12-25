@@ -178,6 +178,11 @@ const userSchema = new mongoose.Schema(
   }
 );
 
+userSchema.index(
+  { role: 1 },
+  { unique: true, partialFilterExpression: { role: "admin" } }
+);
+
 userSchema.methods.comparePassword = async function comparePassword(plainPassword) {
   return bcrypt.compare(plainPassword, this.passwordHash);
 };

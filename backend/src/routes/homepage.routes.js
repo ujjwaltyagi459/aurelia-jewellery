@@ -16,9 +16,9 @@ router.get("/reels", listReels);
 router.get("/stories", listReels);
 router.get("/occasions", listOccasions);
 
-router.post("/admin/:type", authenticate, authorizeRoles("admin"), createHomepageContent);
-router.patch("/admin/:type/:id", authenticate, authorizeRoles("admin"), updateHomepageContent);
-router.delete("/admin/:type/:id", authenticate, authorizeRoles("admin"), deleteHomepageContent);
+router.post("/admin/:type(banners|reels|stories|occasions)", authenticate, authorizeRoles("admin"), createHomepageContent);
+router.patch("/admin/:type(banners|reels|stories|occasions)/:id", authenticate, authorizeRoles("admin"), updateHomepageContent);
+router.delete("/admin/:type(banners|reels|stories|occasions)/:id", authenticate, authorizeRoles("admin"), deleteHomepageContent);
 
 export default router;
 

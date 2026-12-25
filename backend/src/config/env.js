@@ -1,4 +1,4 @@
-﻿import dotenv from "dotenv";
+import dotenv from "dotenv";
 
 dotenv.config();
 
@@ -9,8 +9,8 @@ export const env = {
   corsOrigin: process.env.CORS_ORIGIN || "*",
   jwtAccessSecret: process.env.JWT_ACCESS_SECRET || "",
   jwtRefreshSecret: process.env.JWT_REFRESH_SECRET || "",
-  jwtAccessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || "15m",
-  jwtRefreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || "7d",
+  jwtAccessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || "1d",
+  jwtRefreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || "30d",
   cookieSecure:
     process.env.COOKIE_SECURE === "true" ||
     (process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "false"),

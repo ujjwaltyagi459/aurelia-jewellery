@@ -7,8 +7,8 @@ import request from "supertest";
 process.env.NODE_ENV = "test";
 process.env.JWT_ACCESS_SECRET = "test-access-secret-32-chars-minimum-ok";
 process.env.JWT_REFRESH_SECRET = "test-refresh-secret-32-chars-minimum-ok";
-process.env.JWT_ACCESS_EXPIRES_IN = "15m";
-process.env.JWT_REFRESH_EXPIRES_IN = "7d";
+process.env.JWT_ACCESS_EXPIRES_IN = "1d";
+process.env.JWT_REFRESH_EXPIRES_IN = "30d";
 process.env.COOKIE_SECURE = "false";
 
 const { default: app } = await import("../src/app.js");
