@@ -477,8 +477,8 @@ export const adjustAdminProductStock = asyncHandler(async (req, res) => {
     before,
     after,
     metadata: {
-      quantityChange,
-      reason: reason.trim(),
+      quantityChange: hasQuantityChange ? quantityChange : product.stock - before.stock,
+      reason: effectiveReason.trim(),
       variantId: variant ? String(variant._id) : null,
       sku: product.sku,
     },
