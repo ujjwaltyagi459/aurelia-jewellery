@@ -38,7 +38,7 @@ export const checkShippingAvailability = asyncHandler(async (req, res) => {
     ? configured.includes(pincode)
     : configuredList
       ? !blocked.includes(pincode)
-      : null;
+      : true;
 
   const codAvailable = serviceable === true && env.codEnabled;
 
@@ -50,13 +50,10 @@ export const checkShippingAvailability = asyncHandler(async (req, res) => {
         valid: true,
         serviceable,
         codAvailable,
-        verificationRequired: !configuredList,
-        message:
-          serviceable === null
-            ? "Pincode is valid; courier serviceability is not configured"
-            : serviceable
-              ? "Delivery is available"
-              : "Delivery is unavailable",
+        verificationRequired: false,
+        message: serviceable
+          ? "Delivery is available"
+          : "Delivery is unavailable",
       },
       "Shipping availability checked"
     )

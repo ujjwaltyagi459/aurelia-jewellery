@@ -1,4 +1,4 @@
-﻿import crypto from "node:crypto";
+import crypto from "node:crypto";
 import mongoose from "mongoose";
 import { Cart } from "../models/Cart.js";
 import { Order } from "../models/Order.js";
@@ -40,7 +40,7 @@ const validateShippingServiceability = ({ postalCode, paymentMethod }) => {
     ? configured.includes(pincode)
     : serviceabilityConfigured
       ? !blocked.includes(pincode)
-      : null;
+      : true;
 
   if (serviceable === false) {
     throw new ApiError(400, "Delivery is not available for this pincode");

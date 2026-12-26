@@ -63,13 +63,20 @@ export const createReview = asyncHandler(async (req, res) => {
     "items.product": productId,
   });
 
+  if (!verifiedOrder) {
+    throw new ApiError(
+      403,
+      "Only customers who have purchased and received this product can submit a review"
+    );
+  }
+
   const review = new Review({
     product: productId,
     user: req.user._id,
     rating: Number(rating),
     title: title.trim(),
     comment: comment.trim(),
-    isVerifiedPurchase: Boolean(verifiedOrder),
+    isVerifiedPurchase: true,
   });
 
   await review.save();

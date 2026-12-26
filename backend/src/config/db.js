@@ -19,7 +19,9 @@ export const connectDB = async () => {
   });
 
   await mongoose.connect(env.mongoUri, {
-    serverSelectionTimeoutMS: 5000,
+    serverSelectionTimeoutMS: 10000,
+    socketTimeoutMS: 45000,
+    family: 4,
   });
 };
 
