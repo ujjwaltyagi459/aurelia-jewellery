@@ -9,10 +9,33 @@ import { errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
+const DEFAULT_ALLOWED_ORIGINS = [
+  "https://jwellery-admin-woad.vercel.app",
+  "https://jewellery-b7ci.onrender.com",
+];
+
+const allowedOrigins = new Set([
+  ...DEFAULT_ALLOWED_ORIGINS,
+  ...(env.corsOrigin === "*"
+    ? []
+    : env.corsOrigin
+        .split(",")
+        .map((o) => o.trim().replace(/\/+$/, ""))
+        .filter(Boolean)),
+]);
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.corsOrigin === "*" ? true : env.corsOrigin.split(",").map((o) => o.trim()),
+    origin:
+      env.corsOrigin === "*"
+        ? true
+        : (origin, callback) => {
+            if (!origin || allowedOrigins.has(origin.replace(/\/+$/, ""))) {
+              return callback(null, true);
+            }
+            return callback(new Error(`CORS blocked for origin: ${origin}`));
+          },
     credentials: true,
   })
 );
