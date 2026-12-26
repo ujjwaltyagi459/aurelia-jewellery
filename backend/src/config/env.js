@@ -25,6 +25,9 @@ export const env = {
   codEnabled: process.env.COD_ENABLED !== "false",
   serviceablePincodes: process.env.SERVICEABLE_PINCODES || "",
   blockedPincodes: process.env.BLOCKED_PINCODES || "",
+  cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || "",
+  cloudinaryApiKey: process.env.CLOUDINARY_API_KEY || "",
+  cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET || "",
 };
 
 
